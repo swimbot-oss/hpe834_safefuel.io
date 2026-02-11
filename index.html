@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SupplementCheck - Free AI Analysis</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Supplement<b>Check</b></div>
+        <button class="btn-sm" onclick="location.reload()">New Analysis</button>
+    </nav>
+
+    <main class="container">
+        <div class="tool-grid">
+            <!-- AI Scanner Card -->
+            <div class="card">
+                <h3>AI Label Analysis</h3>
+                <p class="text-muted">Upload a label to describe ingredients and check WADA status.</p>
+                <div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+                    <input type="file" id="fileInput" hidden accept="image/*">
+                    <div class="upload-icon">📄</div>
+                    <span>Click to Upload Label Image</span>
+                </div>
+            </div>
+
+            <!-- Manual Search Card -->
+            <div class="card">
+                <h3>Manual Search</h3>
+                <p class="text-muted">Search 3 million+ products globally.</p>
+                <div class="search-wrap">
+                    <input type="text" id="searchInput" placeholder="Enter product name...">
+                    <button class="btn-primary" onclick="searchAPI()">Search</button>
+                </div>
+                <div class="pills">
+                    <span class="pill" onclick="quickSearch('Protein')">Protein</span>
+                    <span class="pill" onclick="quickSearch('Pre-workout')">Pre-workout</span>
+                    <span class="pill" onclick="quickSearch('Creatine')">Creatine</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI FEEDBACK AREA -->
+        <div id="statusArea"></div>
+
+        <!-- SEARCH RESULTS GRID -->
+        <div id="resultsGrid" class="results-grid"></div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
